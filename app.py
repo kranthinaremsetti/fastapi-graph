@@ -1,9 +1,10 @@
+# fastapi_app.py
 from fastapi import FastAPI, Query
 from fastapi.responses import JSONResponse
 import pandas as pd
 import matplotlib
 matplotlib.use('Agg')
-import matplotlib.pyplot as plt
+import matplotlib.pyplot as mpl
 import base64
 from io import BytesIO
 
@@ -34,8 +35,8 @@ def plot_graph(state: str = Query(...), commodity: str = Query(...)):
         start += 1
 
     # Generate graph
-    fig, ax = plt.subplots(figsize=(6, 6))
-    plt.style.use('Solarize_Light2')
+    fig, ax = mpl.subplots(figsize=(6, 6))
+    mpl.style.use('Solarize_Light2')
     ax.grid(True)
     ax.plot(xval, yval, marker="o", mec="r", mfc="b", ls="solid", lw=2, label=f"{commodity} Prices in {state}")
 
@@ -48,7 +49,7 @@ def plot_graph(state: str = Query(...), commodity: str = Query(...)):
     fig.tight_layout()
 
     buf = BytesIO()
-    plt.savefig(buf, format="png")
+    mpl.savefig(buf, format="png")
     buf.seek(0)
     image_base64 = base64.b64encode(buf.read()).decode("utf-8")
 
